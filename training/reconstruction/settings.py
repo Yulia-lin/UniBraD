@@ -1,0 +1,63 @@
+import os
+
+from unified_model.config import BAGEL_MODEL, INPUTS, OUTPUTS, PACKAGE_ROOT
+
+BAGEL_MODEL_PATH = str(BAGEL_MODEL)
+FMRI_ENCODER_CKPT = str(PACKAGE_ROOT / "checkpoints" / "reconstruction_dependencies" / "phase1_best.pt")
+PRETRAINING_DATA = str(INPUTS / "pretraining_data")
+PER_DATASET_DIR = os.path.join(PRETRAINING_DATA, "per_dataset")
+
+VAE_LATENTS_DIR = os.path.join(PRETRAINING_DATA, "vae_latents")
+EEG_MEG_RETRIEVAL_CKPT_DIR = os.path.join(OUTPUTS, "eeg_meg_retrieval_checkpoints")
+
+
+ROI_EMBED_DIM = 128
+N_ROIS = 9
+RIDGE_OUT_DIM = N_ROIS * ROI_EMBED_DIM
+SIGLIP_DIM = 1152
+
+
+LEARNING_RATE = 2e-5
+WEIGHT_DECAY = 0.01
+BATCH_SIZE = 1
+GRAD_ACCUM_STEPS = 2
+WARMUP_STEPS = 500
+MAX_STEPS = 50000
+
+LAMBDA_GEN = 1.0
+LAMBDA_TEXT = 0.1
+
+TIMESTEP_SHIFT = 3.0
+
+
+DEVICE = "cuda:0"
+RANDOM_SEED = 42
+NUM_WORKERS = 4
+SAVE_EVERY_STEPS = 2000
+LOG_EVERY_STEPS = 50
+MAX_TEXT_LEN = 128
+TASK_MIX_RATIO = 0.5
+
+
+EEG_MEG_ADAPTER_DEFAULT = "shallow_siglip"
+EEG_MEG_FUSION_HIDDEN = 512
+EEG_MEG_DROPOUT = 0.1
+EEG_MEG_RETRIEVAL_BATCH_SIZE = 256
+EEG_MEG_RETRIEVAL_LR = 1e-4
+EEG_MEG_RETRIEVAL_EPOCHS = 200
+EEG_MEG_IMAGE_LOSS_WEIGHT = 1.0
+EEG_MEG_TEXT_LOSS_WEIGHT = 0.25
+
+
+DATASET_LOSS_WEIGHTS = {
+    "nsd": 1.5,
+    "god": 1.3,
+    "bold5000": 1.0,
+    "things": 0.8,
+    "nod": 0.6,
+    "vim1": 0.5,
+}
+
+
+STAGE1_EPOCHS = 5
+STAGE2_EPOCHS = 5
