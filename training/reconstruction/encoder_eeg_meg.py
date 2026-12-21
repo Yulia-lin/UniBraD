@@ -8,7 +8,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from unified_model.training.reconstruction.settings import (
+from unibrad.training.reconstruction.settings import (
     EEG_MEG_ADAPTER_DEFAULT,
     EEG_MEG_DROPOUT,
     EEG_MEG_FUSION_HIDDEN,
@@ -20,14 +20,14 @@ from unified_model.training.reconstruction.settings import (
     EEG_MEG_IMAGE_LOSS_WEIGHT,
     RANDOM_SEED,
 )
-from unified_model.data.reconstruction.concept_dataset import (
+from unibrad.data.reconstruction.concept_dataset import (
     EEGMEGBagelRetrievalDataset,
     collate_fn,
     load_split_indices,
     load_aligned_eeg_meg_targets,
     subset_aligned,
 )
-from unified_model.modeling.reconstruction.eeg_meg_bagel_adapter import (
+from unibrad.modeling.reconstruction.eeg_meg_bagel_adapter import (
     EEGMEGRetrievalModel,
     symmetric_contrastive_loss,
 )

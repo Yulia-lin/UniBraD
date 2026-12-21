@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
-from unified_model.data.reconstruction.concept_dataset import load_aligned_eeg_meg_targets, load_split_indices, subset_aligned
+from unibrad.data.reconstruction.concept_dataset import load_aligned_eeg_meg_targets, load_split_indices, subset_aligned
 
 
 class MEGBagelGenerationDataset(Dataset):

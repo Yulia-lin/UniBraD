@@ -2,19 +2,19 @@ import os
 import json
 import argparse
 import numpy as np
-from unified_model.config import OUTPUTS, things, feature_dir
-from unified_model.config import BAGEL_MODEL
+from unibrad.config import OUTPUTS, things, feature_dir
+from unibrad.config import BAGEL_MODEL
 from tqdm import tqdm
 import matplotlib.pyplot as plt
 import torch
 import torch.nn as nn
 from accelerate import Accelerator
-from unified_model.data.retrieval.fmri_dataset import fMRIDataset
+from unibrad.data.retrieval.fmri_dataset import fMRIDataset
 from torch.utils.data import DataLoader
-from unified_model.modeling.retrieval.brain_network import BrainNetwork
-from unified_model.modeling.retrieval.diffusion_prior import PriorNetwork, BrainDiffusionPrior
-from unified_model.modeling.retrieval.classifier import ClipClassifier
-from unified_model.training.retrieval import losses as utils
+from unibrad.modeling.retrieval.brain_network import BrainNetwork
+from unibrad.modeling.retrieval.diffusion_prior import PriorNetwork, BrainDiffusionPrior
+from unibrad.modeling.retrieval.classifier import ClipClassifier
+from unibrad.training.retrieval import losses as utils
 import torch.nn.functional as F
 
 

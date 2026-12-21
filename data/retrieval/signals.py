@@ -3,8 +3,8 @@ import pickle
 import torch
 import torch.nn.functional as F
 
-from unified_model.config import things
-from unified_model.data.signals import read_signal
+from unibrad.config import things
+from unibrad.data.signals import read_signal
 
 
 def neural(mod, subject):

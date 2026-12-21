@@ -1,17 +1,13 @@
 import argparse
-import sys
 from pathlib import Path
-
-if __package__ in (None, ""):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import numpy as np
 from PIL import Image
 
-from unified_model import UnifiedUniMind
-from unified_model.scripts.compare import compare
-from unified_model.config import BASELINES, INPUTS, RESULTS
-from unified_model.inference import save_output
+from unibrad import UnifiedUniMind
+from unibrad.scripts.compare import compare
+from unibrad.config import BASELINES, INPUTS, RESULTS
+from unibrad.inference import save_output
 
 
 def validation_signal(task, modality, inputs):

@@ -1,6 +1,6 @@
 import os
 
-from unified_model.config import BAGEL_MODEL, INPUTS, OUTPUTS, PACKAGE_ROOT
+from unibrad.config import BAGEL_MODEL, INPUTS, OUTPUTS, PACKAGE_ROOT
 
 BAGEL_MODEL_PATH = str(BAGEL_MODEL)
 FMRI_ENCODER_CKPT = str(PACKAGE_ROOT / "checkpoints" / "reconstruction_dependencies" / "phase1_best.pt")

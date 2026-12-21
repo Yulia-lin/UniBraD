@@ -10,8 +10,8 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 
 
-from unified_model.config import RECONSTRUCTION_DEPENDENCIES
-from unified_model.training.reconstruction.settings import (
+from unibrad.config import RECONSTRUCTION_DEPENDENCIES
+from unibrad.training.reconstruction.settings import (
     BAGEL_MODEL_PATH,
     BATCH_SIZE,
     EEG_MEG_DROPOUT,
@@ -38,19 +38,19 @@ from unified_model.training.reconstruction.settings import (
     WARMUP_STEPS,
     WEIGHT_DECAY,
 )
-from unified_model.modeling.reconstruction.eeg_meg_bagel_adapter import EEGMEGRetrievalModel
-from unified_model.modeling.reconstruction.fmri_bagel_adapter_vit import compute_brain_vit_position_ids
+from unibrad.modeling.reconstruction.eeg_meg_bagel_adapter import EEGMEGRetrievalModel
+from unibrad.modeling.reconstruction.fmri_bagel_adapter_vit import compute_brain_vit_position_ids
 
 
-from unified_model.data.reconstruction.eeg_dataset import EEGBagelGenerationDataset, collate_fn, worker_init_fn
-from unified_model.training.reconstruction.bagel_steps import (
+from unibrad.data.reconstruction.eeg_dataset import EEGBagelGenerationDataset, collate_fn, worker_init_fn
+from unibrad.training.reconstruction.bagel_steps import (
     load_bagel_model,
     freeze_bagel_components,
     apply_lora,
     get_embed_tokens,
     set_seed,
 )
-from unified_model.training.reconstruction.bagel_steps import build_packed_sequence_gen_vit, build_packed_sequence_und_vit
+from unibrad.training.reconstruction.bagel_steps import build_packed_sequence_gen_vit, build_packed_sequence_und_vit
 
 
 DEFAULT_EEG_CKPT = str(RECONSTRUCTION_DEPENDENCIES["eeg"])

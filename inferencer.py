@@ -9,12 +9,12 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from unified_model.checkpoint import RoutingCheckpoint
-from unified_model.config import BAGEL_MODEL, canonical_modality, canonical_task
-from unified_model.modeling.loading import load_editing_inferencer
-from unified_model.modeling.reconstruction.generation import generate_image
-from unified_model.modeling.reconstruction.loading import load_reconstruction
-from unified_model.modeling.retrieval.loading import load_retrieval
+from unibrad.checkpoint import RoutingCheckpoint
+from unibrad.config import BAGEL_MODEL, canonical_modality, canonical_task
+from unibrad.modeling.loading import load_editing_inferencer
+from unibrad.modeling.reconstruction.generation import generate_image
+from unibrad.modeling.reconstruction.loading import load_reconstruction
+from unibrad.modeling.retrieval.loading import load_retrieval
 
 
 class UnifiedUniMind:

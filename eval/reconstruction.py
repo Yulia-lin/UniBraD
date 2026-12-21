@@ -17,7 +17,7 @@ from torchvision import transforms
 from torchvision.models.feature_extraction import create_feature_extractor
 
 
-from unified_model.config import BASELINES, METRIC_WEIGHTS, RESULTS
+from unibrad.config import BASELINES, METRIC_WEIGHTS, RESULTS
 
 DEFAULT_CLIP_STATE = METRIC_WEIGHTS / "open_clip_model.safetensors"
 MODALITY_DIRS = {name: BASELINES / name for name in ("fmri", "eeg", "meg")}
@@ -370,7 +370,7 @@ def compute_official_caption_metrics(gen_texts: list[str], ref_texts: list[str])
     from pycocoevalcap.cider.cider import Cider
     from pycocoevalcap.meteor.meteor import Meteor
     from pycocoevalcap.rouge.rouge import Rouge
-    from unified_model.eval.spice import score_spice
+    from unibrad.eval.spice import score_spice
 
     gts = tokenize_captions(ref_texts)
     res = tokenize_captions(gen_texts)

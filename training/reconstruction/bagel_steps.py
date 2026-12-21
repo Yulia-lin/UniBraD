@@ -5,12 +5,12 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from unified_model.modeling.loading import (
+from unibrad.modeling.loading import (
     apply_lora as apply_lora,
     get_embed_tokens,
     load_bagel_model as load_base,
 )
-from unified_model.training.reconstruction.settings import LAMBDA_GEN, LAMBDA_TEXT, MAX_TEXT_LEN, TIMESTEP_SHIFT
+from unibrad.training.reconstruction.settings import LAMBDA_GEN, LAMBDA_TEXT, MAX_TEXT_LEN, TIMESTEP_SHIFT
 
 
 def load_bagel_model(model_path, device):

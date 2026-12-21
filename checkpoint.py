@@ -17,7 +17,8 @@ from .config import (
 )
 
 
-FORMAT = "unimind.routing_checkpoint.v1"
+FORMAT = "unibrad.routing_checkpoint.v1"
+_LEGACY_FORMAT = "unimind.routing_checkpoint.v1"
 
 
 def _lfs_pointer(path: Path) -> bool:
@@ -53,7 +54,7 @@ class RoutingCheckpoint:
         if not isinstance(value, dict):
             raise ValueError(f"Router must contain a dictionary: {self.path}")
         version = value.get("format_version")
-        if version not in (None, FORMAT):
+        if version not in (None, FORMAT, _LEGACY_FORMAT):
             raise ValueError(f"Unsupported router format: {version!r}")
         return value
 

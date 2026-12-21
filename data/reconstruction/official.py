@@ -3,8 +3,8 @@ import json
 import h5py
 import numpy as np
 
-from unified_model.config import INPUTS, things
-from unified_model.data.features import split_features
+from unibrad.config import INPUTS, things
+from unibrad.data.features import split_features
 
 
 def official_samples(modality):

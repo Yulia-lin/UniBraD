@@ -8,9 +8,9 @@ from tempfile import NamedTemporaryFile
 import h5py
 import numpy as np
 
-from unified_model.data.features import concept_names
-from unified_model.config import DATA
-from unified_model.data.windows import TEMPORAL_HIERARCHY
+from unibrad.data.features import concept_names
+from unibrad.config import DATA
+from unibrad.data.windows import TEMPORAL_HIERARCHY
 
 
 def pack_signal(source, destination, concepts):

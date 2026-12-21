@@ -3,8 +3,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import Sampler
-from unified_model.modeling.reconstruction.fmri_bagel_adapter_brain import BrainMixerEncoder
-from unified_model.training.reconstruction.settings import RIDGE_OUT_DIM, SIGLIP_DIM
+from unibrad.modeling.reconstruction.fmri_bagel_adapter_brain import BrainMixerEncoder
+from unibrad.training.reconstruction.settings import RIDGE_OUT_DIM, SIGLIP_DIM
 
 BRAIN_N_BLOCKS = 4
 

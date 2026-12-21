@@ -2,7 +2,7 @@ import argparse
 import runpy
 import sys
 
-from unified_model.config import INPUTS, OUTPUTS
+from unibrad.config import INPUTS, OUTPUTS
 
 
 def main():
@@ -72,7 +72,7 @@ def main():
             if (encoder / "best.pt").is_file():
                 options += [f"--{mod}_ckpt", str(encoder / "best.pt")]
     sys.argv = [sys.argv[0], *options, *extra, *sys.argv[3:]]
-    runpy.run_module("unified_model.training." + module, run_name="__main__")
+    runpy.run_module("unibrad.training." + module, run_name="__main__")
 
 
 if __name__ == "__main__":

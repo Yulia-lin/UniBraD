@@ -5,12 +5,12 @@ from pathlib import Path
 import torch
 from PIL import Image
 
-from unified_model import UnifiedUniMind
-from unified_model.checkpoint import EvaluationWeights
-from unified_model.config import RESULTS
-from unified_model.data.reconstruction.official import official_samples, reference_folders, reference_image
-from unified_model.modeling.reconstruction.captions import generate_caption, generate_caption_from_eeg
-from unified_model.modeling.reconstruction.generation import brain_vit_position_ids
+from unibrad import UnifiedUniMind
+from unibrad.checkpoint import EvaluationWeights
+from unibrad.config import RESULTS
+from unibrad.data.reconstruction.official import official_samples, reference_folders, reference_image
+from unibrad.modeling.reconstruction.captions import generate_caption, generate_caption_from_eeg
+from unibrad.modeling.reconstruction.generation import brain_vit_position_ids
 
 
 @torch.inference_mode()

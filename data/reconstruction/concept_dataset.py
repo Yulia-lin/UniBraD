@@ -1,7 +1,7 @@
 import numpy as np
 import torch
 from torch.utils.data import Dataset
-from unified_model.data.features import split_features
+from unibrad.data.features import split_features
 
 
 def load_target_embeddings(npz_path: str) -> dict:

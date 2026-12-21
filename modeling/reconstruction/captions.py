@@ -1,6 +1,6 @@
 import torch
 import torch.nn.functional as F
-from unified_model.modeling.loading import get_embed_tokens
+from unibrad.modeling.loading import get_embed_tokens
 
 
 @torch.no_grad()

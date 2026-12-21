@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from unified_model.inferencer import UnifiedUniMind
+from unibrad.inferencer import UnifiedUniMind
 
 
 def save_output(result, path: Path):
@@ -59,7 +59,7 @@ def run(model, args, parser):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="UniMind retrieval, reconstruction and image editing")
+    parser = argparse.ArgumentParser(description="UniBraD retrieval, reconstruction and image editing")
     parser.add_argument("--checkpoint", default=None)
     parser.add_argument("--root", default=None)
     parser.add_argument("--device", default=None)

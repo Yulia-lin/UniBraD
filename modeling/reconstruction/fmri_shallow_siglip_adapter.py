@@ -3,8 +3,8 @@ from __future__ import annotations
 import torch
 import torch.nn as nn
 
-from unified_model.modeling.reconstruction.eeg_meg_bagel_adapter import EEGMEGShallowFusionSigLIPAdapter
-from unified_model.modeling.reconstruction.fmri_bagel_adapter import DatasetAdapter
+from unibrad.modeling.reconstruction.eeg_meg_bagel_adapter import EEGMEGShallowFusionSigLIPAdapter
+from unibrad.modeling.reconstruction.fmri_bagel_adapter import DatasetAdapter
 
 
 class FMRIShallowSigLIPEncoder(nn.Module):

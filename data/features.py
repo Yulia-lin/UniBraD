@@ -1,9 +1,9 @@
 import h5py
 import numpy as np
 
-from unified_model.config import SUBJECTS, things
-from unified_model.data.signals import read_signal
-from unified_model.data.windows import HIERARCHY_LEVELS, TEMPORAL_HIERARCHY
+from unibrad.config import SUBJECTS, things
+from unibrad.data.signals import read_signal
+from unibrad.data.windows import HIERARCHY_LEVELS, TEMPORAL_HIERARCHY
 
 
 def concept_names(folder):

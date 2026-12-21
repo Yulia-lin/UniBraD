@@ -22,7 +22,7 @@ def compare(reference, candidate):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compare a UniMind output against a saved reference")
+    parser = argparse.ArgumentParser(description="Compare a UniBraD output against a saved reference")
     parser.add_argument("reference", type=Path)
     parser.add_argument("candidate", type=Path)
     args = parser.parse_args()

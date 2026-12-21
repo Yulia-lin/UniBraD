@@ -6,8 +6,8 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 
 
-from unified_model.config import RECONSTRUCTION_DEPENDENCIES
-from unified_model.training.reconstruction.settings import (
+from unibrad.config import RECONSTRUCTION_DEPENDENCIES
+from unibrad.training.reconstruction.settings import (
     BAGEL_MODEL_PATH,
     BATCH_SIZE,
     DATASET_LOSS_WEIGHTS,
@@ -34,27 +34,27 @@ from unified_model.training.reconstruction.settings import (
     WARMUP_STEPS,
     WEIGHT_DECAY,
 )
-from unified_model.modeling.reconstruction.fmri_bagel_adapter import (
+from unibrad.modeling.reconstruction.fmri_bagel_adapter import (
     load_fmri_encoder,
     build_subject_roi_info_from_h5,
 )
-from unified_model.modeling.reconstruction.fmri_bagel_adapter_vit import (
+from unibrad.modeling.reconstruction.fmri_bagel_adapter_vit import (
     BrainVitEncoder,
     compute_brain_vit_position_ids,
     BRAIN_VIT_N_TOKENS,
 )
-from unified_model.modeling.reconstruction.fmri_shallow_siglip_adapter import FMRIShallowSigLIPEncoder
+from unibrad.modeling.reconstruction.fmri_shallow_siglip_adapter import FMRIShallowSigLIPEncoder
 
 
-from unified_model.data.reconstruction.fmri_dataset import (
+from unibrad.data.reconstruction.fmri_dataset import (
     MultiFmriBagelDataset,
     MultiCaptionLoader,
     MultiSubjectBatchSampler,
     collate_fn,
     worker_init_fn,
 )
-from unified_model.training.reconstruction.bagel_steps import load_bagel_model, freeze_bagel_components, apply_lora, set_seed
-from unified_model.training.reconstruction.bagel_steps import forward_step_vit
+from unibrad.training.reconstruction.bagel_steps import load_bagel_model, freeze_bagel_components, apply_lora, set_seed
+from unibrad.training.reconstruction.bagel_steps import forward_step_vit
 
 
 DEVICE = "cuda:0"

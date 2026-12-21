@@ -5,19 +5,29 @@ from pathlib import Path
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
-ROUTER = PACKAGE_ROOT / "checkpoints" / "unimind_retrieval_reconstruction_fmri_eeg_meg_router.pt"
-BAGEL_CODE = Path(os.environ["UNIMIND_BAGEL_CODE"]).expanduser().resolve() if os.environ.get("UNIMIND_BAGEL_CODE") else None
-BAGEL_MODEL = Path(os.environ.get("UNIMIND_BAGEL_MODEL", PACKAGE_ROOT / "assets" / "bagel_model")).expanduser().resolve()
+ROUTER = PACKAGE_ROOT / "checkpoints" / "unibrad_retrieval_reconstruction_fmri_eeg_meg_router.pt"
+_LEGACY_ROUTER = ROUTER.with_name("unimind_retrieval_reconstruction_fmri_eeg_meg_router.pt")
+if not ROUTER.exists() and _LEGACY_ROUTER.exists():
+    ROUTER = _LEGACY_ROUTER
+
+
+def _setting(name, default=None):
+    return os.environ.get(f"UNIBRAD_{name}", os.environ.get(f"UNIMIND_{name}", default))
+
+
+_BAGEL_CODE = _setting("BAGEL_CODE")
+BAGEL_CODE = Path(_BAGEL_CODE).expanduser().resolve() if _BAGEL_CODE else None
+BAGEL_MODEL = Path(_setting("BAGEL_MODEL", PACKAGE_ROOT / "assets" / "bagel_model")).expanduser().resolve()
 BAGEL_FILES = ("ae.safetensors", "ema.safetensors", "llm_config.json", "vit_config.json",
                "tokenizer_config.json", "vocab.json", "merges.txt")
 
 
-DATA = Path(os.environ.get("UNIMIND_DATA_ROOT", PACKAGE_ROOT / "data" / "datasets")).expanduser().resolve()
+DATA = Path(_setting("DATA_ROOT", PACKAGE_ROOT / "data" / "datasets")).expanduser().resolve()
 INPUTS = PACKAGE_ROOT / "data" / "processed"
 METRIC_WEIGHTS = PACKAGE_ROOT / "assets" / "metric_weights"
 BASELINES = PACKAGE_ROOT / "results" / "baselines"
-RESULTS = Path(os.environ.get("UNIMIND_EVAL_OUTPUT", PACKAGE_ROOT / "results")).expanduser().resolve()
-OUTPUTS = Path(os.environ.get("UNIMIND_EVAL_OUTPUT", PACKAGE_ROOT / "outputs")).expanduser().resolve()
+RESULTS = Path(_setting("EVAL_OUTPUT", PACKAGE_ROOT / "results")).expanduser().resolve()
+OUTPUTS = Path(_setting("EVAL_OUTPUT", PACKAGE_ROOT / "outputs")).expanduser().resolve()
 NAMES = {"fmri": "fMRI", "eeg": "EEG", "meg": "MEG"}
 SUBJECTS = {"fmri": 3, "eeg": 10, "meg": 4}
 

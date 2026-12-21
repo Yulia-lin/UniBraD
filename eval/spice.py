@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from pycocoevalcap.spice import spice
 
-from unified_model.config import METRIC_WEIGHTS
+from unibrad.config import METRIC_WEIGHTS
 
 
 def score_spice(references, predictions):

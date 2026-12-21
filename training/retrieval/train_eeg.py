@@ -2,18 +2,18 @@ import os
 import json
 import argparse
 import numpy as np
-from unified_model.config import OUTPUTS, things, feature_dir
-from unified_model.config import BAGEL_MODEL
+from unibrad.config import OUTPUTS, things, feature_dir
+from unibrad.config import BAGEL_MODEL
 from tqdm import tqdm
 import matplotlib.pyplot as plt
 import torch
 import torch.nn as nn
 from accelerate import Accelerator
-from unified_model.data.retrieval.eeg_dataset import EEGDataset
+from unibrad.data.retrieval.eeg_dataset import EEGDataset
 from torch.utils.data import DataLoader
-from unified_model.modeling.retrieval.brain_network import BrainNetwork
-from unified_model.modeling.retrieval.diffusion_prior import PriorNetwork, BrainDiffusionPrior
-from unified_model.training.retrieval import losses as utils
+from unibrad.modeling.retrieval.brain_network import BrainNetwork
+from unibrad.modeling.retrieval.diffusion_prior import PriorNetwork, BrainDiffusionPrior
+from unibrad.training.retrieval import losses as utils
 
 
 class MindEyeModule(nn.Module):
@@ -368,7 +368,7 @@ if __name__ == "__main__":
     vae_seq_dim = 4096
     vae_emb_dim = 64
 
-    from unified_model.modeling.retrieval.projections import EEGProjectRidge, EEGProjectRidge_TempConv
+    from unibrad.modeling.retrieval.projections import EEGProjectRidge, EEGProjectRidge_TempConv
 
     if args.model_mode == 0:
         train_align_model = BrainNetwork(

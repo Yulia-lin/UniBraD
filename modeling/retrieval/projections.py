@@ -1,7 +1,7 @@
 import numpy as np
 from torch import nn
 import torch
-from unified_model.modeling.retrieval.eeg_backbone import EEGProjectRidge as EEGProjectRidge
+from unibrad.modeling.retrieval.eeg_backbone import EEGProjectRidge as EEGProjectRidge
 
 
 class ResidualAdd(nn.Module):

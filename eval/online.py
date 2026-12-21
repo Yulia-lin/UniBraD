@@ -6,7 +6,7 @@ import numpy as np
 import open_clip
 import torch
 from PIL import Image
-from unified_model.config import BASELINES, METRIC_WEIGHTS, RESULTS
+from unibrad.config import BASELINES, METRIC_WEIGHTS, RESULTS
 
 
 def compute_ssim(img1, img2):

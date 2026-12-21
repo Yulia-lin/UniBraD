@@ -2,7 +2,7 @@ import os
 import glob
 import torch
 import numpy as np
-from unified_model.data.signals import read_signal
+from unibrad.data.signals import read_signal
 
 
 class EEGDataset:

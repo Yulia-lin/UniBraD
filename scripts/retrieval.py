@@ -6,11 +6,11 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from unified_model.checkpoint import EvaluationWeights
-from unified_model.config import RESULTS, SUBJECTS, feature_dir
-from unified_model.data.retrieval.signals import neural
-from unified_model.eval.retrieval import retrieval_metrics
-from unified_model.inferencer import UnifiedUniMind
+from unibrad.checkpoint import EvaluationWeights
+from unibrad.config import RESULTS, SUBJECTS, feature_dir
+from unibrad.data.retrieval.signals import neural
+from unibrad.eval.retrieval import retrieval_metrics
+from unibrad.inferencer import UnifiedUniMind
 
 
 @torch.inference_mode()

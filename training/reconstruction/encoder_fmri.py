@@ -1,4 +1,4 @@
-from unified_model.config import INPUTS, OUTPUTS
+from unibrad.config import INPUTS, OUTPUTS
 
 
 import argparse
@@ -13,12 +13,12 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 
-from unified_model.training.reconstruction.settings import (
+from unibrad.training.reconstruction.settings import (
     PER_DATASET_DIR,
     RIDGE_OUT_DIM,
     SIGLIP_DIM,
 )
-from unified_model.training.reconstruction.pretrain_settings import (
+from unibrad.training.reconstruction.pretrain_settings import (
     DIFFUSION_T,
     DENOISER_HIDDEN_DIM,
     EARLY_STOPPING_PATIENCE,
@@ -32,8 +32,8 @@ from unified_model.training.reconstruction.pretrain_settings import (
     SCHEDULER_ETA_MIN,
     TIME_EMBED_DIM,
 )
-from unified_model.modeling.reconstruction.fmri_pretrain import fMRICLIPPretrainModel
-from unified_model.training.reconstruction.fmri_losses import (
+from unibrad.modeling.reconstruction.fmri_pretrain import fMRICLIPPretrainModel
+from unibrad.training.reconstruction.fmri_losses import (
     BRAIN_DROP,
     BRAIN_HIDDEN_DIM,
     BRAIN_N_BLOCKS,

@@ -11,7 +11,7 @@ from ..config import BAGEL_CODE
 
 def _bagel_module(name):
     if BAGEL_CODE is None:
-        return import_module(f"unified_model.{name}")
+        return import_module(f"unibrad.{name}")
     path = str(BAGEL_CODE)
     if path not in sys.path:
         sys.path.insert(0, path)
